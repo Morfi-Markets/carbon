@@ -293,12 +293,14 @@ pub const INSTRUCTION_LAYOUTS: &[InstructionLayout] = &[
         discriminator: [42, 2, 136, 229, 133, 122, 226, 112],
         account_names: &[
             "finalizer",
+            "program_data",
             "market",
             "quote_mint",
             "market_quote_vault_authority",
             "market_quote_vault",
             "platform_fee_vault",
             "token_program",
+            "event_schedule",
             "event_authority",
             "program",
         ],
@@ -450,6 +452,7 @@ pub const INSTRUCTION_LAYOUTS: &[InstructionLayout] = &[
             "associated_token_program",
             "system_program",
             "rent",
+            "program_data",
             "event_authority",
             "program",
         ],
@@ -546,6 +549,7 @@ pub const INSTRUCTION_LAYOUTS: &[InstructionLayout] = &[
         discriminator: [134, 2, 3, 113, 55, 80, 131, 82],
         account_names: &[
             "sweeper",
+            "program_data",
             "market",
             "quote_mint",
             "market_quote_vault_authority",
@@ -561,6 +565,7 @@ pub const INSTRUCTION_LAYOUTS: &[InstructionLayout] = &[
         discriminator: [190, 227, 64, 191, 68, 100, 227, 180],
         account_names: &[
             "sweeper",
+            "program_data",
             "market",
             "quote_mint",
             "market_quote_vault_authority",
@@ -576,6 +581,7 @@ pub const INSTRUCTION_LAYOUTS: &[InstructionLayout] = &[
         discriminator: [153, 217, 87, 62, 133, 231, 227, 25],
         account_names: &[
             "sweeper",
+            "program_data",
             "market",
             "outcome_mint",
             "outcome_token_vault",
