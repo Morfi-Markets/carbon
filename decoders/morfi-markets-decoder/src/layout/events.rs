@@ -62,6 +62,10 @@ pub const EVENT_LAYOUTS: &[EventLayout] = &[
         discriminator: [66, 205, 127, 209, 198, 254, 11, 58],
     },
     EventLayout {
+        name: "MarketRetiredEvent",
+        discriminator: [46, 107, 37, 118, 253, 96, 192, 233],
+    },
+    EventLayout {
         name: "PlatformRewardPayoutWalletUpdated",
         discriminator: [255, 78, 216, 17, 81, 169, 241, 77],
     },

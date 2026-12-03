@@ -15,6 +15,7 @@ impl CurrentEvent {
             Self::MarketFundingCompleted => MarketFundingCompleted,
             Self::MarketInitializedEvent => MarketInitializedEvent,
             Self::MarketQuoteCustodyClosedEvent => MarketQuoteCustodyClosedEvent,
+            Self::MarketRetiredEvent => MarketRetiredEvent,
             Self::PlatformRewardPayoutWalletUpdated => PlatformRewardPayoutWalletUpdated,
             Self::PoolRewardClaimed => PoolRewardClaimed,
             Self::PoolRewardsCollected => PoolRewardsCollected,
@@ -53,6 +54,7 @@ impl CurrentEvent {
             | Self::MarketFundingCompleted(MarketFundingCompleted { ts, .. })
             | Self::MarketInitializedEvent(MarketInitializedEvent { ts, .. })
             | Self::MarketQuoteCustodyClosedEvent(MarketQuoteCustodyClosedEvent { ts, .. })
+            | Self::MarketRetiredEvent(MarketRetiredEvent { ts, .. })
             | Self::PlatformRewardPayoutWalletUpdated(PlatformRewardPayoutWalletUpdated {
                 ts,
                 ..

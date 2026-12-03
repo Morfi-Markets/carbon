@@ -26,6 +26,7 @@ pub enum CurrentEvent {
     MarketFundingCompleted(MarketFundingCompleted),
     MarketInitializedEvent(MarketInitializedEvent),
     MarketQuoteCustodyClosedEvent(MarketQuoteCustodyClosedEvent),
+    MarketRetiredEvent(MarketRetiredEvent),
     PlatformRewardPayoutWalletUpdated(PlatformRewardPayoutWalletUpdated),
     PoolRewardClaimed(PoolRewardClaimed),
     PoolRewardsCollected(PoolRewardsCollected),

@@ -6,7 +6,7 @@ use carbon_morfi_markets_decoder::{
 use std::collections::HashSet;
 
 /// `CurrentEvent` has one variant per current event.
-const CURRENT_EVENT_VARIANTS: usize = 31;
+const CURRENT_EVENT_VARIANTS: usize = 32;
 
 /// Name hashes of events the contract no longer emits: the two trade events
 /// that `TradeEvent` replaced, and the bonus claim name that the claim event
