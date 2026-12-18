@@ -28,8 +28,11 @@ Supported instructions are `CreateAmmConfig`, `UpdateAmmConfig`, and
 `CarbonDeserialize` byte decoding; an `AccountDecoder` is not implemented. This
 crate is not a complete generated IDL package.
 
-`layout::SWAP_BASE_INPUT` gives the discriminator and ordered account names of
-`swap_base_input`. The decoder does not decode this instruction.
+`layout::COLLECT_CREATOR_QUOTE_FEE`, `layout::SWAP_BASE_INPUT`, and
+`layout::SWAP_BASE_OUTPUT` give the discriminators and ordered account names of
+those CP-Swap instructions without typed decoding, collected in
+`layout::INSTRUCTION_LAYOUTS` with `InstructionLayout::named` and
+`InstructionLayout::for_data`.
 
 `layout::account_discriminators` gives the 8-byte Anchor discriminator constant of
 each CP-Swap program account (`AMM_CONFIG`, `OBSERVATION_STATE`, `POOL_STATE`).
