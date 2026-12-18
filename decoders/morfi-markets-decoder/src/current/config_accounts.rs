@@ -4,7 +4,7 @@
 //! Callers verify the account owner, executable flag, and PDA.
 
 use {
-    crate::{deserialize::discriminator, types::FeeConfig},
+    crate::{layout::account_discriminators, types::FeeConfig},
     carbon_core::{borsh, deserialize::CarbonDeserialize},
     solana_pubkey::Pubkey,
 };
@@ -23,7 +23,7 @@ pub struct AdminConfig {
 
 impl AdminConfig {
     /// Anchor discriminator at the start of the account data.
-    pub const DISCRIMINATOR: [u8; 8] = discriminator("0x9c0a4fa147093e4d");
+    pub const DISCRIMINATOR: [u8; 8] = account_discriminators::ADMIN_CONFIG;
 }
 
 impl CarbonDeserialize for AdminConfig {
@@ -47,7 +47,7 @@ pub struct GiftConfig {
 
 impl GiftConfig {
     /// Anchor discriminator at the start of the account data.
-    pub const DISCRIMINATOR: [u8; 8] = discriminator("0x1e786fd0dec448c9");
+    pub const DISCRIMINATOR: [u8; 8] = account_discriminators::GIFT_CONFIG;
 }
 
 impl CarbonDeserialize for GiftConfig {
@@ -72,7 +72,7 @@ pub struct ConvictionMarketConfig {
 
 impl ConvictionMarketConfig {
     /// Anchor discriminator at the start of the account data.
-    pub const DISCRIMINATOR: [u8; 8] = discriminator("0xdee45531ac921219");
+    pub const DISCRIMINATOR: [u8; 8] = account_discriminators::CONVICTION_MARKET_CONFIG;
 }
 
 impl CarbonDeserialize for ConvictionMarketConfig {
@@ -92,7 +92,7 @@ pub struct TimedMarketConfig {
 
 impl TimedMarketConfig {
     /// Anchor discriminator at the start of the account data.
-    pub const DISCRIMINATOR: [u8; 8] = discriminator("0x7cdf250017eba0bd");
+    pub const DISCRIMINATOR: [u8; 8] = account_discriminators::TIMED_MARKET_CONFIG;
 }
 
 impl CarbonDeserialize for TimedMarketConfig {

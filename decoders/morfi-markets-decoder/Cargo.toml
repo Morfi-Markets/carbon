@@ -39,3 +39,4 @@ strum_macros = { version = "0.28", optional = true }
 [dev-dependencies]
 bs58 = { workspace = true, features = ["alloc"] }
 serde_json = { workspace = true }
+sha2 = { workspace = true }

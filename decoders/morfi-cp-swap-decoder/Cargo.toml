@@ -31,3 +31,6 @@ carbon-core = { workspace = true, features = ["macros"], optional = true }
 serde = { workspace = true, optional = true }
 solana-instruction = { workspace = true, optional = true }
 solana-pubkey = { workspace = true, optional = true }
+
+[dev-dependencies]
+sha2 = { workspace = true }

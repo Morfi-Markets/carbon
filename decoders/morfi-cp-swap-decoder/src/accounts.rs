@@ -1,6 +1,9 @@
 //! CP-Swap account layouts the indexer reads from account data.
 
-use carbon_core::borsh;
+use {
+    crate::layout::account_discriminators,
+    carbon_core::{borsh, deserialize::CarbonDeserialize},
+};
 
 /// `AmmConfig` (Anchor `#[account]`, 8-byte discriminator plus 219 bytes).
 #[derive(borsh::BorshDeserialize, Debug, PartialEq, Eq, Clone)]
@@ -16,7 +19,19 @@ pub struct AmmConfig {
     pub padding: [u64; 15],
 }
 
-impl_carbon_deserialize!(AmmConfig, "0xdaf42168cbcb2b6f");
+impl AmmConfig {
+    /// Anchor discriminator at the start of the account data.
+    pub const DISCRIMINATOR: [u8; 8] = account_discriminators::AMM_CONFIG;
+}
+
+impl CarbonDeserialize for AmmConfig {
+    const DISCRIMINATOR: &'static [u8] = &Self::DISCRIMINATOR;
+
+    fn deserialize(data: &[u8]) -> Option<Self> {
+        let mut rest = data.strip_prefix(&Self::DISCRIMINATOR)?;
+        borsh::BorshDeserialize::deserialize(&mut rest).ok()
+    }
+}
 
 #[cfg(test)]
 mod tests {

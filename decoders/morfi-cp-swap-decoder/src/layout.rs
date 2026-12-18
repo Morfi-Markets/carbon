@@ -1,4 +1,9 @@
-//! Discriminators and ordered account names of user-signed CP-Swap instructions.
+//! Discriminators and ordered account names of user-signed CP-Swap instructions,
+//! and discriminators of CP-Swap program accounts.
+
+pub mod account_discriminators;
+mod account_layouts;
+pub use account_layouts::{AccountLayout, ACCOUNT_LAYOUTS};
 
 /// ABI name, discriminator, and ordered account names of an instruction.
 ///

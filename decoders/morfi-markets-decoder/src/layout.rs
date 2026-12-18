@@ -1,7 +1,10 @@
 //! Discriminators and ordered account names of the current Markets instructions,
-//! and discriminators of the current Markets CPI events.
+//! and discriminators of the current Markets CPI events and program accounts.
 
+pub mod account_discriminators;
+mod account_layouts;
 mod events;
+pub use account_layouts::{AccountLayout, ACCOUNT_LAYOUTS};
 pub use events::{EventLayout, ANCHOR_EVENT_TAG, EVENT_LAYOUTS};
 
 /// ABI name, discriminator, and ordered account names of a current instruction.
