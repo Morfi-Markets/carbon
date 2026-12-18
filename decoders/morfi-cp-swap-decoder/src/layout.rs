@@ -1,47 +1,9 @@
 //! Discriminators and ordered account names of user-signed CP-Swap instructions,
 //! and discriminators of CP-Swap program accounts.
 
-pub mod accounts;
-
-/// ABI name and Anchor discriminator of a CP-Swap program account.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct AccountLayout {
-    pub name: &'static str,
-    pub discriminator: [u8; 8],
-}
-
-impl AccountLayout {
-    /// Finds a CP-Swap account layout by its ABI name.
-    #[must_use]
-    pub fn named(name: &str) -> Option<&'static Self> {
-        ACCOUNT_LAYOUTS.iter().find(|layout| layout.name == name)
-    }
-
-    /// Finds the CP-Swap account layout whose discriminator starts `data`.
-    #[must_use]
-    pub fn for_data(data: &[u8]) -> Option<&'static Self> {
-        let discriminator = data.get(..8)?;
-        ACCOUNT_LAYOUTS
-            .iter()
-            .find(|layout| layout.discriminator == discriminator)
-    }
-}
-
-/// Every Morfi CP-Swap program account.
-pub const ACCOUNT_LAYOUTS: &[AccountLayout] = &[
-    AccountLayout {
-        name: "AmmConfig",
-        discriminator: accounts::AMM_CONFIG,
-    },
-    AccountLayout {
-        name: "ObservationState",
-        discriminator: accounts::OBSERVATION_STATE,
-    },
-    AccountLayout {
-        name: "PoolState",
-        discriminator: accounts::POOL_STATE,
-    },
-];
+pub mod account_discriminators;
+mod account_layouts;
+pub use account_layouts::{AccountLayout, ACCOUNT_LAYOUTS};
 
 /// ABI name, discriminator, and ordered account names of an instruction.
 ///

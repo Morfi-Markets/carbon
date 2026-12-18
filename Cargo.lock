@@ -2072,6 +2072,7 @@ dependencies = [
  "borsh",
  "carbon-core",
  "serde",
+ "sha2 0.10.9",
  "solana-instruction",
  "solana-pubkey 4.2.1",
 ]
@@ -2086,6 +2087,7 @@ dependencies = [
  "log",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "solana-instruction",
  "solana-pubkey 4.2.1",
  "strum_macros",

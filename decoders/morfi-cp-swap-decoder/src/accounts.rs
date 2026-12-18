@@ -1,7 +1,7 @@
 //! CP-Swap account layouts the indexer reads from account data.
 
 use {
-    crate::layout::accounts,
+    crate::layout::account_discriminators,
     carbon_core::{borsh, deserialize::CarbonDeserialize},
 };
 
@@ -21,7 +21,7 @@ pub struct AmmConfig {
 
 impl AmmConfig {
     /// Anchor discriminator at the start of the account data.
-    pub const DISCRIMINATOR: [u8; 8] = accounts::AMM_CONFIG;
+    pub const DISCRIMINATOR: [u8; 8] = account_discriminators::AMM_CONFIG;
 }
 
 impl CarbonDeserialize for AmmConfig {

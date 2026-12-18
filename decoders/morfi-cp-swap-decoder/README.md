@@ -31,8 +31,8 @@ crate is not a complete generated IDL package.
 `layout::SWAP_BASE_INPUT` gives the discriminator and ordered account names of
 `swap_base_input`. The decoder does not decode this instruction.
 
-`layout::accounts` gives the 8-byte Anchor discriminator constant of each CP-Swap
-program account (`AMM_CONFIG`, `OBSERVATION_STATE`, `POOL_STATE`).
+`layout::account_discriminators` gives the 8-byte Anchor discriminator constant of
+each CP-Swap program account (`AMM_CONFIG`, `OBSERVATION_STATE`, `POOL_STATE`).
 `layout::ACCOUNT_LAYOUTS` lists them with their ABI names, with lookup helpers on
 `layout::AccountLayout`. `accounts::AmmConfig::DISCRIMINATOR` exposes `[u8; 8]`
 from the same constant.

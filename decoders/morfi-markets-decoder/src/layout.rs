@@ -1,77 +1,11 @@
 //! Discriminators and ordered account names of the current Markets instructions,
 //! and discriminators of the current Markets CPI events and program accounts.
 
-pub mod accounts;
+pub mod account_discriminators;
+mod account_layouts;
 mod events;
+pub use account_layouts::{AccountLayout, ACCOUNT_LAYOUTS};
 pub use events::{EventLayout, ANCHOR_EVENT_TAG, EVENT_LAYOUTS};
-
-/// ABI name and Anchor discriminator of a current program account.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct AccountLayout {
-    pub name: &'static str,
-    pub discriminator: [u8; 8],
-}
-
-impl AccountLayout {
-    /// Finds a current account layout by its ABI name.
-    #[must_use]
-    pub fn named(name: &str) -> Option<&'static Self> {
-        ACCOUNT_LAYOUTS.iter().find(|layout| layout.name == name)
-    }
-
-    /// Finds the current account layout whose discriminator starts `data`.
-    #[must_use]
-    pub fn for_data(data: &[u8]) -> Option<&'static Self> {
-        let discriminator = data.get(..8)?;
-        ACCOUNT_LAYOUTS
-            .iter()
-            .find(|layout| layout.discriminator == discriminator)
-    }
-}
-
-/// Every current Markets program account.
-pub const ACCOUNT_LAYOUTS: &[AccountLayout] = &[
-    AccountLayout {
-        name: "AdminConfig",
-        discriminator: accounts::ADMIN_CONFIG,
-    },
-    AccountLayout {
-        name: "ConvictionMarketConfig",
-        discriminator: accounts::CONVICTION_MARKET_CONFIG,
-    },
-    AccountLayout {
-        name: "EventSchedule",
-        discriminator: accounts::EVENT_SCHEDULE,
-    },
-    AccountLayout {
-        name: "Gift",
-        discriminator: accounts::GIFT,
-    },
-    AccountLayout {
-        name: "GiftConfig",
-        discriminator: accounts::GIFT_CONFIG,
-    },
-    AccountLayout {
-        name: "Market",
-        discriminator: accounts::MARKET,
-    },
-    AccountLayout {
-        name: "MarketRewards",
-        discriminator: accounts::MARKET_REWARDS,
-    },
-    AccountLayout {
-        name: "StockAllocation",
-        discriminator: accounts::STOCK_ALLOCATION,
-    },
-    AccountLayout {
-        name: "TimedMarketConfig",
-        discriminator: accounts::TIMED_MARKET_CONFIG,
-    },
-    AccountLayout {
-        name: "UserPositions",
-        discriminator: accounts::USER_POSITIONS,
-    },
-];
 
 /// ABI name, discriminator, and ordered account names of a current instruction.
 ///

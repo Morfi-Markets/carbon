@@ -12,8 +12,14 @@ pub const GIFT: [u8; 8] = [228, 29, 11, 4, 86, 244, 244, 33];
 pub const GIFT_CONFIG: [u8; 8] = [30, 120, 111, 208, 222, 196, 72, 201];
 /// `Market` account discriminator.
 pub const MARKET: [u8; 8] = [219, 190, 213, 55, 0, 227, 198, 154];
+/// `MarketRegistry` account discriminator (omitted from the Anchor IDL because
+/// instructions pass it as `UncheckedAccount`).
+pub const MARKET_REGISTRY: [u8; 8] = [200, 118, 217, 126, 179, 169, 172, 104];
 /// `MarketRewards` account discriminator.
 pub const MARKET_REWARDS: [u8; 8] = [34, 139, 110, 190, 114, 130, 235, 36];
+/// `MarketTombstone` account discriminator written in place by `retire_market`
+/// (omitted from the Anchor IDL).
+pub const MARKET_TOMBSTONE: [u8; 8] = [73, 197, 115, 18, 66, 80, 41, 116];
 /// `StockAllocation` account discriminator.
 pub const STOCK_ALLOCATION: [u8; 8] = [152, 25, 251, 70, 30, 157, 237, 10];
 /// `TimedMarketConfig` account discriminator.

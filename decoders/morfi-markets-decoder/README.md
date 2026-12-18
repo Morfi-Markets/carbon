@@ -56,12 +56,15 @@ one for each `CurrentEvent` variant. An event payload starts with
 `layout::ANCHOR_EVENT_TAG` and then the discriminator. `CurrentEvent::recognizes`
 uses the same table.
 
-`layout::accounts` gives the 8-byte Anchor discriminator constant of each current
-program account, for example `layout::accounts::MARKET` and
-`layout::accounts::EVENT_SCHEDULE`. `layout::ACCOUNT_LAYOUTS` lists them with their
-ABI names, with lookup helpers on `layout::AccountLayout`. The decoded config
-account types (`AdminConfig`, `GiftConfig`, `ConvictionMarketConfig`,
-`TimedMarketConfig`) reuse these constants for their `DISCRIMINATOR`.
+`layout::account_discriminators` gives the 8-byte Anchor discriminator constant of
+each current program account, for example `layout::account_discriminators::MARKET`,
+`layout::account_discriminators::EVENT_SCHEDULE`, and
+`layout::account_discriminators::MARKET_REGISTRY` (including `MarketRegistry` and
+`MarketTombstone`, which Anchor's IDL omits because instructions pass them as
+`UncheckedAccount`). `layout::ACCOUNT_LAYOUTS` lists them with their ABI names,
+with lookup helpers on `layout::AccountLayout`. The decoded config account types
+(`AdminConfig`, `GiftConfig`, `ConvictionMarketConfig`, `TimedMarketConfig`) reuse
+these constants for their `DISCRIMINATOR`.
 
 `seeds` gives the first seed of each Markets PDA, for example
 `seeds::USER_POSITIONS`. Each constant's documentation gives the other seeds in
